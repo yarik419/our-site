@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ярик и Катя — вместе с 18 декабря 2024</title>
+<style>
+  :root{
+    --bg:#0f0a14;
+    --card:#1b1220;
+    --accent:#ff6b9d;
+    --accent2:#ffb86c;
+    --text:#f5eef7;
+    --muted:#b9a7c4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .hearts span{
+    position:absolute;bottom:-40px;font-size:20px;opacity:.5;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    to{transform:translateY(-110vh) rotate(20deg);opacity:0;}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px;}
+
+  header{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:40px 20px;
+  }
+  .badge{
+    display:inline-block;padding:6px 16px;border-radius:999px;
+    background:rgba(255,107,157,.15);border:1px solid rgba(255,107,157,.4);
+    color:var(--accent);font-size:14px;letter-spacing:1px;margin-bottom:24px;
+  }
+  h1{
+    font-size:clamp(2.5rem,8vw,4.5rem);
+    line-height:1.1;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:16px;
+  }
+  .sub{color:var(--muted);font-size:1.15rem;max-width:520px;}
+
+  .counter{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .cbox{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:16px 22px;min-width:90px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .cbox .num{font-size:2rem;font-weight:700;color:var(--accent);}
+  .cbox .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  .years-block{
+    margin-top:24px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .years-block .num{
+    font-size:2.6rem;font-weight:800;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .years-block .lbl{color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:1px;}
+
+  section{padding:80px 0;}
+  h2{
+    font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:32px;text-align:center;
+  }
+  h2::after{
+    content:'';display:block;width:60px;height:3px;margin:12px auto 0;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;
+  }
+
+  .people{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    align-items:start;
+  }
+  .person{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+  }
+  .person img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:16px;
+    display:block;
+    margin-bottom:16px;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .person h3{
+    font-size:1.4rem;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .person p{color:var(--muted);font-size:.95rem;}
+
+  .couple-gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .couple-gallery img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:16px;
+    display:block;
+    border:1px solid rgba(255,255,255,.08);
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .couple-gallery img:hover{
+    transform:scale(1.03);
+    border-color:rgba(255,107,157,.4);
+  }
+  .couple-gallery img:last-child{
+    grid-column:2;
+  }
+
+  .cats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+  }
+  .cat{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;
+    padding:16px;
+    text-align:center;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .cat:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,107,157,.4);
+  }
+  .cat img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:14px;
+    display:block;
+    margin-bottom:12px;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .cat h3{
+    font-size:1.15rem;
+    color:var(--accent2);
+  }
+
+  .cats .cat:nth-last-child(2){grid-column:2;}
+  .cats .cat:last-child{grid-column:3;}
+
+  @media (max-width:640px){
+    .people{grid-template-columns:1fr;}
+    .person img{height:260px;}
+    .couple-gallery{grid-template-columns:repeat(2,1fr);}
+    .couple-gallery img:last-child{grid-column:1 / -1;}
+    .cats .cat:nth-last-child(2){grid-column:auto;}
+    .cats .cat:last-child{grid-column:auto;}
+  }
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .card{
+    background:var(--card);border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;padding:28px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,107,157,.4);}
+  .card .icon{font-size:1.8rem;margin-bottom:12px;}
+  .card h3{font-size:1.15rem;margin-bottom:8px;color:var(--accent);}
+  .card p{color:var(--muted);font-size:.95rem;}
+
+  .timeline{position:relative;max-width:600px;margin:0 auto;padding-left:30px;}
+  .timeline::before{
+    content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;
+    background:linear-gradient(var(--accent),var(--accent2));
+  }
+  .titem{position:relative;margin-bottom:36px;}
+  .titem::before{
+    content:'';position:absolute;left:-30px;top:6px;width:14px;height:14px;
+    border-radius:50%;background:var(--accent);border:3px solid var(--bg);
+    box-shadow:0 0 0 3px rgba(255,107,157,.3);
+  }
+  .titem h4{color:var(--accent2);font-size:1.05rem;margin-bottom:4px;}
+  .titem p{color:var(--muted);font-size:.95rem;}
+
+  .final{
+    text-align:center;background:var(--card);border-radius:28px;
+    padding:60px 30px;border:1px solid rgba(255,107,157,.25);
+    box-shadow:0 20px 60px rgba(255,107,157,.1);
+  }
+  .final .big{font-size:clamp(2rem,6vw,3rem);margin-bottom:12px;}
+  .final p{color:var(--muted);max-width:480px;margin:0 auto;}
+
+  footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem;}
+
+  .music-box{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:10;
+  }
+  .music-btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#1a0f1f;
+    border:none;
+    padding:12px 20px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:.95rem;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(255,107,157,.35);
+    transition:transform .2s ease;
+  }
+  .music-btn:hover{transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="music-box">
+  <button id="musicBtn" class="music-btn">▶ Включить музыку</button>
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="badge">✦ ВМЕСТЕ С 18 ДЕКАБРЯ 2024 ✦</div>
+    <h1>Ярик и Катя</h1>
+    <p class="sub">Маленькая история про нас двоих — и про то, как всё началось.</p>
+
+    <div class="counter" id="counter">
+      <div class="cbox"><div class="num" id="days">0</div><div class="lbl">дней</div></div>
+      <div class="cbox"><div class="num" id="hours">0</div><div class="lbl">часов</div></div>
+      <div class="cbox"><div class="num" id="mins">0</div><div class="lbl">минут</div></div>
+      <div class="cbox"><div class="num" id="secs">0</div><div class="lbl">секунд</div></div>
+    </div>
+
+    <div class="years-block">
+      <div class="num" id="years">0</div>
+      <div class="lbl" id="yearsLabel">лет вместе</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Мы</h2>
+    <div class="people">
+      <div class="person">
+        <img src="images/1.jpg" alt="Ярик">
+        <h3>Ярик</h3>
+        <p>Очень любит своего пупсика</p>
+      </div>
+      <div class="person">
+        <img src="images/2.jpg" alt="Катя">
+        <h3>Катя</h3>
+        <p>Пупсик, любит вкусно покушать, новую косметику, капибар и Ярика</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Совместные фото</h2>
+    <div class="couple-gallery">
+      <img src="images/9.jpg" alt="Ярик и Катя">
+      <img src="images/10.jpg" alt="Ярик и Катя">
+      <img src="images/11.jpg" alt="Ярик и Катя">
+      <img src="images/12.jpg" alt="Ярик и Катя">
+      <img src="images/13.jpg" alt="Ярик и Катя">
+      <img src="images/14.jpg" alt="Ярик и Катя">
+      <img src="images/15.jpg" alt="Ярик и Катя">
+    </div>
+  </section>
+
+  <section>
+    <h2>Наши кошки</h2>
+    <div class="cats">
+      <div class="cat">
+        <img src="images/3.jpg" alt="Софа">
+        <h3>Софа</h3>
+      </div>
+      <div class="cat">
+        <img src="images/4.jpg" alt="Муся">
+        <h3>Муся</h3>
+      </div>
+      <div class="cat">
+        <img src="images/5.jpg" alt="Фрося">
+        <h3>Фрося</h3>
+      </div>
+      <div class="cat">
+        <img src="images/6.jpg" alt="Анфиса">
+        <h3>Анфиса</h3>
+      </div>
+      <div class="cat">
+        <img src="images/7.jpg" alt="Боня">
+        <h3>Боня</h3>
+      </div>
+      <div class="cat">
+        <img src="images/8.jpg" alt="Мотя">
+        <h3>Мотя</h3>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>О нас</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">💞</div>
+        <h3>Начало</h3>
+        <p>18 декабря 2024 года — день, с которого мы официально вместе.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>Мы разные</h3>
+        <p>но идеально дополняем друг друга</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌙</div>
+        <h3>Каждый день</h3>
+        <p>любим друг друга чуточку сильнее</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Наша хронология</h2>
+    <div class="timeline">
+      <div class="titem">
+        <h4>18 декабря 2024</h4>
+        <p>Официально стали парой. Точка отсчёта.</p>
+      </div>
+      <div class="titem">
+        <h4>1 января 2025</h4>
+        <p>Первый совместный Новый год.</p>
+      </div>
+      <div class="titem">
+        <h4>1 апреля 2025</h4>
+        <p>Первый день рождения Кати, проведённый вместе.</p>
+      </div>
+      <div class="titem">
+        <h4>25 августа 2025</h4>
+        <p>Первый день рождения Ярика.</p>
+      </div>
+      <div class="titem">
+        <h4>1 января 2026</h4>
+        <p>Второй совместный Новый год.</p>
+      </div>
+      <div class="titem">
+        <h4>1 апреля 2026</h4>
+        <p>Второй день рождения Кати.</p>
+      </div>
+      <div class="titem">
+        <h4>25 августа 2026</h4>
+        <p>Второй день рождения Ярика.</p>
+      </div>
+      <div class="titem">
+        <h4>31 октября 2026</h4>
+        <p>Наш первый Хэллоуин.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="final">
+      <div class="big">Ярик и Катя</div>
+      <p>Спасибо, что ты есть. Пусть наш отсчёт никогда не заканчивается.</p>
+    </div>
+  </section>
+
+  <footer>Сделано с любовью ♥</footer>
+</div>
+
+<script>
+  const startDate = new Date(2024, 11, 18, 0, 0, 0);
+
+  function pluralYears(n){
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'год';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'года';
+    return 'лет';
+  }
+
+  function updateCounter(){
+    const now = new Date();
+    let diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * (1000 * 60 * 60 * 24);
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * (1000 * 60 * 60);
+    const mins = Math.floor(diff / (1000 * 60));
+    diff -= mins * (1000 * 60);
+    const secs = Math.floor(diff / 1000);
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('secs').textContent = String(secs).padStart(2,'0');
+
+    let years = now.getFullYear() - startDate.getFullYear();
+    const m = now.getMonth() - startDate.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < startDate.getDate())) {
+      years--;
+    }
+    document.getElementById('years').textContent = years;
+    document.getElementById('yearsLabel').textContent = pluralYears(years) + ' вместе';
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  const hearts = document.getElementById('hearts');
+  const symbols = ['❤','💕','💗','💖','♡'];
+  function spawnHeart(){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (14 + Math.random()*18) + 'px';
+    s.style.animationDuration = (8 + Math.random()*8) + 's';
+    s.style.opacity = 0.3 + Math.random()*0.4;
+    hearts.appendChild(s);
+    setTimeout(()=>s.remove(), 16000);
+  }
+  setInterval(spawnHeart, 700);
+
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  musicBtn.addEventListener('click', () => {
+    if (music.paused) {
+      music.play();
+      musicBtn.textContent = '⏸ Пауза';
+    } else {
+      music.pause();
+      musicBtn.textContent = '▶ Включить музыку';
+    }
+  });
+</script>
+</body>
+</html>
